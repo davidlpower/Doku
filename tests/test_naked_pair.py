@@ -12,7 +12,7 @@ from tests.conftest import NAKED_PAIR_PUZZLE, NAKED_PAIR_SOLUTION
         (NAKED_PAIR_SOLUTION, False),
     ],
 )
-def test_technique_apply_correctly_reports_change(puzzle, expected) -> None:
+def test_technique_apply_correctly_reports_change(puzzle: str, expected: bool) -> None:
     grid = Grid(puzzle)
     technique = NakedPair()
     actual, _updated_grid = technique.apply(grid)

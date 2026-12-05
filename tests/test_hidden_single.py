@@ -12,14 +12,14 @@ from tests.conftest import HIDDEN_SINGLE_PUZZLE, HIDDEN_SINGLE_SOLUTION
         (HIDDEN_SINGLE_SOLUTION, False),
     ],
 )
-def test_technique_apply_correctly_reports_change(puzzle, expected) -> None:
+def test_technique_apply_correctly_reports_change(puzzle: str, expected: bool) -> None:
     grid = Grid(puzzle)
     technique = HiddenSingle()
     actual, _updated_grid = technique.apply(grid)
     assert actual == expected
 
 
-def test_hidden_single_correctly_finds_solution(hidden_single_puzzle) -> None:
+def test_hidden_single_correctly_finds_solution(hidden_single_puzzle: str) -> None:
     apply_result = "601879043900506180000431069006390001009050600500007900160785390098003005375942816"
     grid = Grid(hidden_single_puzzle)
     technique = HiddenSingle()
