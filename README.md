@@ -65,9 +65,29 @@ uv run mypy --strict src/
   - Property-based tests
 
 
+### Development workflow
+
+A `Makefile` wraps the common tasks (run `make` to list them):
+
+| Command | What it does |
+|---|---|
+| `make install` | Sync the environment (`uv sync`) and install the pre-commit hook |
+| `make check` | Lock file check, `ruff format`, `ruff check --fix`, `mypy`, `deptry` |
+| `make test` | Run pytest with coverage |
+| `make build` | Build a wheel |
+| `make clean-build` | Remove `dist/` |
+
 ### Pre-Commit
+
+Hooks are defined in `.pre-commit-config.yaml` and installed by `make install`
+(or `uv run pre-commit install`). On each commit they run file hygiene checks,
+ruff (lint + format) and mypy.
+
 ```bash
-uv run ruff check . --fix && uv run ruff format . && uv run mypy --strict src/ && uv run pytest
+# Run all hooks against the whole repo
+uv run pre-commit run --all-files
+# Bump hook versions
+uv run pre-commit autoupdate
 ```
 
 ## Testing / Validation Strategy
