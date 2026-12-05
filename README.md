@@ -65,7 +65,7 @@ uv run mypy --strict src/
   - Property-based tests
 
 
-### Pre-Commit 
+### Pre-Commit
 ```bash
 uv run ruff check . --fix && uv run ruff format . && uv run mypy --strict src/ && uv run pytest
 ```
